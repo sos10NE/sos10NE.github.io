@@ -104,6 +104,61 @@
     }
     .nav-cta:hover { background: var(--gold-dim); border-color: var(--gold); }
 
+    .nav-actions { display: flex; align-items: center; gap: 1rem; }
+    .nav-toggle {
+      display: none; width: 42px; height: 42px; padding: 9px;
+      border: 1px solid var(--border2); background: transparent;
+      color: var(--gold); cursor: pointer; align-items: center; justify-content: center;
+    }
+    .nav-toggle span, .nav-toggle::before, .nav-toggle::after {
+      content: ''; display: block; width: 20px; height: 1px;
+      background: currentColor; position: absolute; transition: transform .25s, opacity .25s;
+    }
+    .nav-toggle { position: relative; }
+    .nav-toggle span { position: static; }
+    .nav-toggle::before { transform: translateY(-6px); }
+    .nav-toggle::after { transform: translateY(6px); }
+    .nav-toggle[aria-expanded="true"] span { opacity: 0; }
+    .nav-toggle[aria-expanded="true"]::before { transform: rotate(45deg); }
+    .nav-toggle[aria-expanded="true"]::after { transform: rotate(-45deg); }
+    .mobile-nav {
+      display: none; position: fixed; top: 76px; left: 0; right: 0; z-index: 99;
+      padding: 1rem 1.5rem 1.5rem; background: rgba(11,12,15,.98);
+      border-bottom: 1px solid var(--border2); backdrop-filter: blur(20px);
+    }
+    .mobile-nav.open { display: flex; flex-direction: column; }
+    .mobile-nav a {
+      color: var(--text2); text-decoration: none; text-transform: uppercase;
+      letter-spacing: .12em; font-size: 11px; padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ECON GLOBE */
+    #econglobe { background: var(--bg); }
+    .econglobe-panel {
+      max-width: 900px; padding: 3rem; border: 1px solid var(--border2);
+      background: linear-gradient(135deg, var(--bg2), var(--bg3));
+      position: relative; overflow: hidden;
+    }
+    .econglobe-panel::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 100%;
+      background: linear-gradient(var(--gold), transparent);
+    }
+    .econglobe-name {
+      font-family: var(--serif); font-size: clamp(38px, 6vw, 64px);
+      font-weight: 300; color: var(--text); margin-bottom: 1rem;
+    }
+    .econglobe-name em { color: var(--gold); font-style: italic; }
+    .econglobe-copy { color: var(--text2); font-size: 15px; line-height: 1.9; max-width: 720px; }
+    .econglobe-link {
+      display: inline-flex; align-items: center; gap: 12px; margin-top: 2rem;
+      padding: 13px 22px; border: 1px solid rgba(201,165,92,.45);
+      color: var(--gold); text-decoration: none; font-size: 11px;
+      letter-spacing: .12em; text-transform: uppercase; transition: all .25s;
+    }
+    .econglobe-link:hover { background: var(--gold-dim); border-color: var(--gold); }
+
     /* HERO */
     #hero {
       min-height: 100vh;
@@ -257,7 +312,6 @@
     /* PROJECTS */
     #projects { background: var(--bg2); }
 
-    /* Grille 3 colonnes : lignes 2+1, 1+2, 1+2, cartes de même hauteur */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -585,6 +639,7 @@
     @media (max-width: 768px) {
       nav { padding: 1.25rem 1.5rem; }
       .nav-links { display: none; }
+      .nav-toggle { display: flex; }
       section { padding: 5rem 1.5rem; }
       #hero { padding: 0 1.5rem; }
       .hero-stats { display: none; }
@@ -635,11 +690,25 @@
       <li><a href="#about">À propos</a></li>
       <li><a href="#skills">Compétences</a></li>
       <li><a href="#projects">Études & réalisations</a></li>
+      <li><a href="#econglobe">EconGlobe</a></li>
       <li><a href="#docs">Documents</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="nav-cta" onclick="openCvModal()">Télécharger CV</button>
+    <div class="nav-actions">
+      <button class="nav-cta" onclick="openCvModal()">Télécharger CV</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><span></span></button>
+    </div>
   </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about">À propos</a>
+    <a href="#skills">Compétences</a>
+    <a href="#projects">Études & réalisations</a>
+    <a href="#econglobe">EconGlobe</a>
+    <a href="#docs">Documents</a>
+    <a href="#contact">Contact</a>
+    <a href="#" onclick="openCvModal(); return false;">Télécharger le CV</a>
+  </div>
 
   <!-- HERO -->
   <section id="hero">
@@ -716,7 +785,7 @@
           </div>
           <div class="about-detail-row">
             <span class="about-detail-label">Formation</span>
-            <span class="about-detail-val">M.E.S</span>
+            <span class="about-detail-val">E.S — Économie et Statistiques</span>
           </div>
         </div>
       </div>
@@ -969,10 +1038,27 @@
     </div>
   </section>
 
+  <!-- ECON GLOBE -->
+  <section id="econglobe">
+    <div class="section-header reveal">
+      <div class="section-num">04 · Initiative entrepreneuriale</div>
+      <h2 class="section-title">Un projet qui me <em>ressemble</em></h2>
+    </div>
+    <div class="econglobe-panel reveal reveal-delay-1">
+      <div class="econglobe-name">Econ<em>Globe</em></div>
+      <p class="econglobe-copy">
+        Je suis le fondateur d’EconGlobe, un projet numérique que je développe avec l’ambition de partager mon intérêt pour l’économie et les statistiques. Cette initiative traduit ma volonté de mettre mes compétences, ma curiosité et mon esprit d’analyse au service d’un projet concret.
+      </p>
+      <a class="econglobe-link" href="https://www.econglobe.com/" target="_blank" rel="noopener noreferrer">
+        Découvrir EconGlobe <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
   <!-- DOCUMENTS & RESSOURCES -->
   <section id="docs">
     <div class="section-header reveal">
-      <div class="section-num">04 · Ressources</div>
+      <div class="section-num">05 · Ressources</div>
       <h2 class="section-title">Documents & <em>Ressources</em></h2>
     </div>
 
@@ -1035,7 +1121,7 @@
   <!-- CONTACT -->
   <section id="contact">
     <div class="section-header reveal">
-      <div class="section-num">05 · Contact</div>
+      <div class="section-num">06 · Contact</div>
       <h2 class="section-title">Travaillons <em>ensemble</em></h2>
     </div>
 
@@ -1136,6 +1222,25 @@
     // Close on Escape
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') closeCvModal();
+    });
+
+    // MENU BURGER (mobile)
+    const navToggle = document.getElementById('navToggle');
+    const mobileNav = document.getElementById('mobileNav');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!isOpen));
+      navToggle.setAttribute('aria-label', isOpen ? 'Ouvrir le menu' : 'Fermer le menu');
+      mobileNav.classList.toggle('open', !isOpen);
+    });
+
+    mobileNav.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Ouvrir le menu');
+      });
     });
 
     // EMAILJS
